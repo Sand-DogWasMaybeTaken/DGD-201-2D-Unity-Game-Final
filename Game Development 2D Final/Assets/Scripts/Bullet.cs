@@ -20,6 +20,7 @@ public class Bullet : MonoBehaviour
         rb.linearVelocity = new Vector2(0, rb.transform.position.y + speed);
         if (decaytimer < 1)
         {
+            //when the projectile hits nothing and lingers on for while, destroy the projectile
             Destroy(gameObject);
         }
     }
@@ -28,11 +29,6 @@ public class Bullet : MonoBehaviour
         decaytimer -= 1;
     }
 
-    private void OnTriggerEnter2D(Collider2D collision)
-    {
-        if (!collision.CompareTag("Player"))
-        {
-            Destroy(gameObject);
-        }
-    }
+ 
+    
 }

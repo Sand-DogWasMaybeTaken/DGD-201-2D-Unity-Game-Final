@@ -4,10 +4,14 @@ using UnityEngine.InputSystem;
 public class PlayerMovement : MonoBehaviour
 {
     //variables
+    public int hitpoints;
+    public bool hitcooldown;
     public Rigidbody2D rb;
     public float movespeed = 8f;
     private Vector2 movedirection;
     public InputActionReference move;
+
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
