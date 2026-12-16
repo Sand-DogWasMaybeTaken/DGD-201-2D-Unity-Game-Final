@@ -20,6 +20,7 @@ public class NPCHealth : MonoBehaviour
     public bool isDead;
   
     public GameObject player;
+    public GameManager gameManager;
 
     private int corpseTimer = 2000;
 
@@ -32,6 +33,7 @@ public class NPCHealth : MonoBehaviour
         isDead = false;
         deathSndplyed = false;
         player = GameObject.Find("Player");
+        gameManager = GameManager.instance;
         speed = 6f;
     }
 
@@ -48,6 +50,8 @@ public class NPCHealth : MonoBehaviour
             {
                 deathSndplyed = true;
                 deathSound.Play();
+                gameManager.score++;
+                gameObject.transform.tag = "Untagged";
             }
             sprite.color = Color.red;
         }

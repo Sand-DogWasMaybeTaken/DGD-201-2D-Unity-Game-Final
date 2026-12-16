@@ -1,5 +1,7 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using TMPro;
+using UnityEngine.SceneManagement;
 
 public class GameManager : MonoBehaviour
 {
@@ -19,11 +21,22 @@ public class GameManager : MonoBehaviour
     public int NPCamount;
     private int NPCspawnamount;
 
+    public int score;
+
+    //Text Variables
+    public TextMeshProUGUI healthText;
+    public int healthdisplay;
+    public TextMeshProUGUI scoreText;
+    public TextMeshProUGUI enemycountText;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        playerObject = GameObject.Find("Player");
         shootSound = GetComponent<AudioSource>();
         waveStart = true;
+        score = 0;
+        healthdisplay = 9999;
     }
 
     // Update is called once per frame
@@ -49,6 +62,14 @@ public class GameManager : MonoBehaviour
             waveStart = false;
             SpawnNPC(NPCspawnamount);
         }
+        enemycountText.text = "Enemies Spawn Amount: " + NPCspawnamount;
+        scoreText.text = "Score: " + score;
+        healthText.text = "HP: " + healthdisplay;
+        if (healthdisplay == 0)
+        {
+            SceneManager.LoadScene("Game Over");
+        }
+
     }
 
     public void SpawnBullet()
@@ -61,7 +82,7 @@ public class GameManager : MonoBehaviour
     {
         for (int i = 0; i < amount; i++)
         {
-            Instantiate(npc, new Vector2(Random.Range(-10, 10),Random.Range(-5, 5)), npc.transform.rotation);
+            Instantiate(npc, new Vector2(Random.Range(-10, 10),Random.Range(1, 5)), npc.transform.rotation);
         }
     }
     

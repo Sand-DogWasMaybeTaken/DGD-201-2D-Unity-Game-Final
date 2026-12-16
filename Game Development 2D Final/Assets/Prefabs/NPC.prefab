@@ -113,10 +113,15 @@ MonoBehaviour:
   rb: {fileID: 0}
   hitbox: {fileID: 0}
   sprite: {fileID: 0}
+  target: {x: 0, y: 0}
+  currentPos: {x: 0, y: 0}
+  speed: 0
   hitSound: {fileID: 709778703642425286}
   deathSound: {fileID: 5674443402897755751}
   deathSndplyed: 0
   isDead: 0
+  player: {fileID: 0}
+  gameManager: {fileID: 0}
 --- !u!50 &6723118642654866135
 Rigidbody2D:
   serializedVersion: 5
@@ -174,7 +179,7 @@ BoxCollider2D:
   m_CallbackLayers:
     serializedVersion: 2
     m_Bits: 4294967295
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
